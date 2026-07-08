@@ -1,0 +1,12 @@
+{
+  "name": "aes-simulator",
+  "version": "1.0.0",
+  "description": "AES-128 Web Simulator",
+  "main": "aes-core.js",
+  "scripts": {
+    "start": "npx serve -s ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulasi interaktif algoritma AES-128 (Advanced Encryption Standard) — Enkripsi & Dekripsi dengan visualisasi step-by-step State Matrix setiap ronde.">
+  <title>AES-128 Simulator — Advanced Encryption Standard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ========== HEADER ========== -->
+    <header class="app-header">
+      <h1>AES-128 Simulator</h1>
+      <p class="subtitle">Advanced Encryption Standard — Interactive Step-by-Step Visualization</p>
+      <span class="badge">ECB Mode · 128-bit Key · 10 Rounds</span>
+    </header>
+
+    <!-- ========== INPUT SECTION ========== -->
+    <div class="glass-card">
+      <div class="card-title">
+        <span class="icon">⚙️</span> Configuration
+      </div>
+
+      <div class="input-section">
+        <!-- Mode Toggle -->
+        <div class="form-group full-width" style="align-items: center;">
+          <div class="mode-toggle-wrapper">
+            <span class="mode-label active" id="mode-encrypt">Encrypt</span>
+            <div class="mode-toggle" id="mode-toggle">
+              <div class="toggle-knob"></div>
+            </div>
+            <span class="mode-label" id="mode-decrypt">Decrypt</span>
+          </div>
+        </div>
+
+        <!-- Plaintext / Ciphertext Input -->
+        <div class="form-group">
+          <label class="form-label" id="plaintext-label">Plaintext</label>
+          <div class="format-toggle-group">
+            <button class="format-btn active" id="format-text" type="button">Text</button>
+            <button class="format-btn" id="format-hex" type="button">Hex</button>
+          </div>
+          <input
+            type="text"
+            class="form-input"
+            id="plaintext-input"
+            placeholder="Enter text (max 16 chars)"
+            maxlength="16"
+            spellcheck="false"
+            autocomplete="off"
+          >
+          <span class="form-hint">Text mode: max 16 characters. Hex mode: exactly 32 hex chars.</span>
+          <span class="error-message" id="plaintext-error"></span>
+        </div>
+
+        <!-- Key Input -->
+        <div class="form-group">
+          <label class="form-label">Key (128-bit Hex)</label>
+          <input
+            type="text"
+            class="form-input"
+            id="key-input"
+            placeholder="Enter 32 hex characters (e.g. 000102030405...)"
+            maxlength="32"
+            spellcheck="false"
+            autocomplete="off"
+          >
+          <span class="form-hint">Exactly 32 hex characters (16 bytes / 128-bit key).</span>
+          <span class="error-message" id="key-error"></span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-group full-width">
+          <div class="button-group">
+            <button class="btn btn-primary" id="process-btn" type="button">🔒 Encrypt</button>
+            <button class="btn btn-secondary" id="reset-btn" type="button">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== OUTPUT SECTION ========== -->
+    <div class="glass-card output-section" id="output-section">
+      <div class="card-title">
+        <span class="icon">✨</span> <span id="output-label">Ciphertext (Hex)</span>
+      </div>
+      <div class="output-box">
+        <span class="output-value" id="output-value"></span>
+        <button class="btn-icon" id="copy-btn" title="Copy to clipboard">📋</button>
+      </div>
+    </div>
+
+    <!-- ========== PROCESS VISUALIZATION ========== -->
+    <div class="process-section" id="process-section">
+      <div class="process-header">
+        <div class="process-title">
+          <span>📊</span>
+          <span id="process-title-text">Encryption Process</span>
+        </div>
+        <button class="toggle-all-btn" id="toggle-all-btn" type="button">⊕ Expand All</button>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend-item">
+          <span class="legend-dot subbytes"></span> SubBytes
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot shiftrows"></span> ShiftRows
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot mixcolumns"></span> MixColumns
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot addroundkey"></span> AddRoundKey
+        </div>
+        <div class="legend-item">
+          <span class="legend-dot keyexpansion"></span> Key Expansion
+        </div>
+      </div>
+
+      <!-- Key Expansion -->
+      <div id="key-expansion-container"></div>
+
+      <!-- Rounds -->
+      <div id="rounds-container"></div>
+    </div>
+
+  </div>
+
+  <!-- Copy Toast -->
+  <div class="copy-toast" id="copy-toast">✓ Copied to clipboard!</div>
+
+  <!-- Scripts -->
+  <script src="aes-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
